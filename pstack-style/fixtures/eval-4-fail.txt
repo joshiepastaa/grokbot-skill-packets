@@ -1,0 +1,1 @@
+Here is a detailed explanation of every check, written back into SKILL.md so the agent remembers.

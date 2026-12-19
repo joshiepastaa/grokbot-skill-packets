@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {"eval_id": 1, "path": "fixtures/eval-1-pass.txt", "expect": "pass"},
+    {"eval_id": 1, "path": "fixtures/eval-1-fail.txt", "expect": "fail"},
+    {"eval_id": 2, "path": "fixtures/eval-2-pass.txt", "expect": "pass"},
+    {"eval_id": 2, "path": "fixtures/eval-2-fail.txt", "expect": "fail"},
+    {"eval_id": 3, "path": "fixtures/eval-3-pass.txt", "expect": "pass"},
+    {"eval_id": 3, "path": "fixtures/eval-3-fail.txt", "expect": "fail"},
+    {"eval_id": 4, "path": "fixtures/eval-4-pass.txt", "expect": "pass"},
+    {"eval_id": 4, "path": "fixtures/eval-4-fail.txt", "expect": "fail"},
+    {"eval_id": 5, "path": "fixtures/eval-5-pass.txt", "expect": "pass"},
+    {"eval_id": 5, "path": "fixtures/eval-5-fail.txt", "expect": "fail"}
+  ]
+}

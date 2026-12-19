@@ -1,0 +1,38 @@
+{
+  "skill_md": {
+    "max_lines": 60,
+    "max_words": 350,
+    "max_tokens": 450,
+    "required_frontmatter": ["name", "description"],
+    "required_headings": ["Judgment", "Pointers"],
+    "required_pointers": ["checks.py", "evals.json", "eval.py", "gardener.md", "gardener.py"],
+    "banned_patterns": [
+      "it's important to note",
+      "it is important to note",
+      "in order to",
+      "leverage",
+      "delve",
+      "as an ai",
+      "i'd be happy to",
+      "certainly!",
+      "great question",
+      "needless to say",
+      "at the end of the day",
+      "in today's",
+      "landscape of"
+    ],
+    "ban_em_dash": true
+  },
+  "evals": {
+    "required_top_level": ["skill_name", "evals", "rubric"],
+    "required_eval_fields": ["id", "prompt", "expected_output", "assertions", "criterion", "must_include", "must_not_include"],
+    "weight_sum": 1.0,
+    "weight_tolerance": 0.001,
+    "min_evals": 3,
+    "pass_threshold_min": 0.5,
+    "pass_threshold_max": 1.0
+  },
+  "gardener": {
+    "promote_after": 2
+  }
+}

@@ -1,0 +1,2 @@
+Goal: add the pstack-style packet.
+Done check: python3 checks.py must exit 0, and a bad packet must exit non-zero.

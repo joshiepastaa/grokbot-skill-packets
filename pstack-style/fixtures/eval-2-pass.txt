@@ -1,0 +1,1 @@
+This filler landed twice, so it is a class. I added a checks.py ban and showed the bad packet exit 1. SKILL.md stays unchanged.
