@@ -1,0 +1,10 @@
+{
+  "checks": [
+    {
+      "id": "ban-todo-in-skill-md",
+      "kind": "skill_md_regex",
+      "pattern": "(?i)\\bTODO\\b",
+      "message": "SKILL.md contains TODO. Finish the line or delete it; do not leave placeholders."
+    }
+  ]
+}

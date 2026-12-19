@@ -1,0 +1,28 @@
+{
+  "promote_after": 2,
+  "entries": [
+    {
+      "id": "m-todo-placeholder",
+      "pattern": "todo-placeholder-in-skill-md",
+      "count": 2,
+      "occurrences": [
+        {
+          "at": "2026-12-19T00:00:00Z",
+          "evidence": "SKILL.md draft left a TODO line",
+          "source": "seed"
+        },
+        {
+          "at": "2026-12-19T00:00:01Z",
+          "evidence": "SKILL.md edit left a second TODO line",
+          "source": "seed"
+        }
+      ],
+      "promoted": true,
+      "promotion": {
+        "kind": "check",
+        "target": "promoted-checks.json",
+        "check_id": "ban-todo-in-skill-md"
+      }
+    }
+  ]
+}

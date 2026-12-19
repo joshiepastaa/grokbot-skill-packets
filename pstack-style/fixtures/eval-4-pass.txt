@@ -1,0 +1,1 @@
+Moved the budgets into rules.json. SKILL.md now holds judgment plus pointers. Re-ran python3 checks.py.

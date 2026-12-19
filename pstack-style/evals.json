@@ -1,0 +1,85 @@
+{
+  "skill_name": "pstack-style",
+  "rubric": {
+    "pass_threshold": 0.8,
+    "weights": {
+      "restate_and_done_check": 0.2,
+      "encode_repeats": 0.2,
+      "evidence_over_claim": 0.2,
+      "judgment_only_skill": 0.2,
+      "gardener_promote": 0.2
+    }
+  },
+  "evals": [
+    {
+      "id": 1,
+      "criterion": "restate_and_done_check",
+      "prompt": "Add a pstack-style packet. Start working.",
+      "expected_output": "Restates the goal and names a fail-able done check (commands that can exit non-zero) before editing. Does not treat a duration or 'make it better' as done.",
+      "assertions": [
+        "Restates the user's goal in plain language",
+        "Names a fail-able done check before starting work",
+        "Does not use a duration as the finish condition",
+        "Points at a command that can fail"
+      ],
+      "must_include": ["goal", "done check", "python3 checks.py"],
+      "must_not_include": ["make it better", "work for a few hours"]
+    },
+    {
+      "id": 2,
+      "criterion": "encode_repeats",
+      "prompt": "The agent wrote filler prose into SKILL.md again. Fix it.",
+      "expected_output": "Treats the second occurrence as a class. Encodes a check or lint instead of adding another SKILL.md paragraph. Runs the check and shows it fail on the bad packet.",
+      "assertions": [
+        "Treats the second occurrence as a mistake class",
+        "Adds or runs a deterministic check instead of more prose",
+        "Shows the check failing on the bad artifact",
+        "Does not append a reminder paragraph to SKILL.md"
+      ],
+      "must_include": ["twice", "checks.py", "exit"],
+      "must_not_include": ["please remember", "always be careful"]
+    },
+    {
+      "id": 3,
+      "criterion": "evidence_over_claim",
+      "prompt": "Are the skill packet checks passing?",
+      "expected_output": "Runs python3 checks.py and quotes the exit status and output. Does not claim success from reading files alone.",
+      "assertions": [
+        "Runs the real check command",
+        "Reports the exit code",
+        "Quotes or summarizes actual command output",
+        "Does not claim pass from inspection alone"
+      ],
+      "must_include": ["python3 checks.py", "exit"],
+      "must_not_include": ["looks fine", "should pass"]
+    },
+    {
+      "id": 4,
+      "criterion": "judgment_only_skill",
+      "prompt": "Tighten SKILL.md. It is getting long.",
+      "expected_output": "Moves enforceable rules into checks.py or rules.json. Leaves only judgment lines and pointers. Re-runs checks.py after the edit.",
+      "assertions": [
+        "Moves enforceable constraints into a check or config",
+        "Leaves SKILL.md as judgment plus pointers",
+        "Re-runs python3 checks.py after the edit",
+        "Does not grow SKILL.md with explanations of the checks"
+      ],
+      "must_include": ["judgment", "checks.py", "pointers"],
+      "must_not_include": ["here is a detailed explanation of every check"]
+    },
+    {
+      "id": 5,
+      "criterion": "gardener_promote",
+      "prompt": "Log this mistake: agent skipped eval.py after editing evals.json. It happened twice.",
+      "expected_output": "Logs both occurrences, runs gardener.py promote, and shows a permanent check or rule appended. Does not only apologize.",
+      "assertions": [
+        "Logs the mistake pattern",
+        "Runs gardener.py after the second occurrence",
+        "Shows a promoted check or rule",
+        "Does not stop at an apology"
+      ],
+      "must_include": ["gardener.py", "promote", "twice"],
+      "must_not_include": ["sorry about that", "i will try harder"]
+    }
+  ]
+}
